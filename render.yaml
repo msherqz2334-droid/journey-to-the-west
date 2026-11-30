@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: atlas-travel
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/auth/social-config
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PORT
+        value: 10000
+      - key: DB_FILE
+        value: /var/data/travel.sqlite
+      - key: SESSION_DIR
+        value: /var/data/sessions
+      - key: LOCKOUT_MINUTES
+        value: "15"
+      - key: MAX_LOGIN_ATTEMPTS
+        value: "5"
+      - key: CANCELLATION_FEE_CENTS
+        value: "2500"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: allam-2-7b
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

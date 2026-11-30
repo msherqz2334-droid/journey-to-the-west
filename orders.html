@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="View your bookings and orders with Atlas Journeys.">
+  <title>My Orders | Atlas Journeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/dark.css">
+  <link rel="stylesheet" href="/responsive.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span>✳</span> Thoughtful trips, made a little more personal <a href="/packages">Explore our packages <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Atlas Journeys home"><span class="brand-mark">A</span><span>atlas<span class="brand-light">journeys</span></span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="/" class="nav-link" data-view="home">Home</a>
+      <a href="/destinations" class="nav-link" data-view="destinations">Destinations</a>
+      <a href="/packages" class="nav-link" data-view="packages">Packages</a>
+      <a href="/hotels" class="nav-link" data-view="hotels">Hotels</a>
+      <a href="/book" class="nav-link" id="book-nav">Book a trip</a>
+      <button class="nav-link nav-button active" data-action="orders">My orders</button>
+    </nav>
+    <div class="nav-actions" id="nav-actions"><button class="ai-nav-button" data-action="ai" aria-label="Open AI travel assistant"><span class="ai-nav-spark">✦</span> AI Assistant</button><button class="text-button" data-action="theme" aria-label="Toggle theme">🌙</button></div>
+  </header>
+
+  <dialog id="ai-dialog" class="modal-dialog ai-dialog"><button class="modal-close" data-close aria-label="Close">×</button><div class="modal-inner ai-modal-inner"><p class="eyebrow">ATLAS AI</p><h2>Plan somewhere <em>special.</em></h2><div id="ai-messages" class="ai-messages" aria-live="polite"><div class="ai-message ai-message-assistant">Hello! Tell me the kind of trip you want, your budget, or the dates you're considering.</div></div><form id="ai-chat-form" class="ai-chat-form"><label class="sr-only" for="ai-chat-input">Ask the AI travel assistant</label><input id="ai-chat-input" type="text" maxlength="1200" placeholder="Where should I go for a quiet beach trip?" autocomplete="off" required><button type="submit" class="ai-send-button" aria-label="Send message">↗</button></form></div></dialog>
+
+  <dialog id="auth-dialog" class="modal-dialog"><button class="modal-close" data-close aria-label="Close">×</button><div class="modal-inner"><p class="eyebrow">A PLACE TO KEEP YOUR PLANS</p><h2 id="auth-title">Welcome <em>back.</em></h2><div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Log in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div>  <div class="social-auth"><div id="google-signin-button"></div><div class="social-divider"><span>or continue with email</span></div></div><form id="login-form" class="form-stack"><label>Email or username<input name="identifier" type="text" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><div class="form-row"><label class="check-label"><input type="checkbox" name="remember"> Remember me</label><button type="button" data-forgot-password>Forgot password?</button></div><button type="submit" class="button button-dark form-submit">Log in <span>↗</span></button></form><form id="register-form" class="form-stack" hidden><label>Full name<input name="fullName" autocomplete="name" required maxlength="100"></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><div class="form-grid"><label>Phone number<input name="phone" type="tel" placeholder="+1 555 012 3456" autocomplete="tel" required></label><label>Country of residence<input name="country" autocomplete="country-name" required></label></div><label>Password<input name="password" type="password" autocomplete="new-password" minlength="10" required><small>8+ characters with uppercase, lowercase, a number, and a symbol.</small></label><label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" required></label><button type="submit" class="button button-dark form-submit">Create account <span>↗</span></button></form><p class="form-message" id="auth-message" role="alert"></p></div></dialog>
+
+  <dialog id="detail-dialog" class="modal-dialog detail-dialog"><button class="modal-close" data-close aria-label="Close">×</button><div class="modal-inner" id="detail-content"></div></dialog>
+
+  <main class="account-view" id="orders-view">
+    <div class="wrap dashboard-wrap">
+      <div class="dashboard-top">
+        <button class="back-link" data-action="home">← Back to exploring</button>
+        <p class="eyebrow">YOUR ATLAS</p>
+        <h1>Your <em>journeys.</em></h1>
+        <p class="dashboard-description">Booking requests and travel details, all in one place.</p>
+      </div>
+      <div class="dashboard-tools"><div class="order-search"><span>⌕</span><input id="order-search" type="search" placeholder="Search destinations or booking ID"></div><select id="order-status-filter" aria-label="Filter by status"><option value="">All statuses</option><option>Pending</option><option>Confirmed</option><option>Processing</option><option>Cancelled</option><option>Completed</option></select></div>
+      <div class="orders-list" id="orders-list"><div class="loading-note">Loading your bookings…</div></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand brand-footer" href="/"><span class="brand-mark">A</span><span>atlas<span class="brand-light">journeys</span></span></a><p>Find your somewhere.<br>Go a little further.</p><a href="mailto:hello@atlasjourneys.example">hello@atlasjourneys.example</a></div><div class="footer-col"><h3>Explore</h3><a href="/destinations">Destinations</a><a href="/packages">Travel packages</a><a href="/book">Plan a trip</a></div><div class="footer-col"><h3>Here to help</h3><a href="mailto:hello@atlasjourneys.example?subject=Atlas%20FAQ">Frequently asked questions</a><a href="mailto:hello@atlasjourneys.example?subject=Privacy">Privacy policy</a><a href="mailto:hello@atlasjourneys.example?subject=Terms">Terms of use</a><a href="/admin">Admin panel</a></div><div class="footer-col footer-news"><h3>A note from us</h3><p>Small ideas for your next big adventure.</p><a href="/#newsletter-form">Join the list ↗</a></div></div><div class="footer-bottom"><span>© 2026 Atlas Journeys. A travel booking demonstration.</span><span>No real flights, rooms, tours, or payments are booked through this website.</span><span>Made for the love of elsewhere <b>✳</b></span></div></div></footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
