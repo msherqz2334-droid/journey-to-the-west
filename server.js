@@ -1,3 +1,32 @@
+const fs = require('fs');
+const path = require('path');
+
+console.log("Current directory:", __dirname);
+
+const countriesPath = path.join(
+    __dirname,
+    'public',
+    'countries.json'
+);
+
+console.log("Countries file path:", countriesPath);
+console.log("Countries file exists:", fs.existsSync(countriesPath));
+
+if (!fs.existsSync(countriesPath)) {
+    console.error("ERROR: countries.json is missing!");
+    console.log("Server directory contents:", fs.readdirSync(__dirname));
+    console.log("Public folder exists:", fs.existsSync(path.join(__dirname, 'public')));
+
+    if (fs.existsSync(path.join(__dirname, 'public'))) {
+        console.log("Public folder contents:",
+            fs.readdirSync(path.join(__dirname, 'public'))
+        );
+    }
+
+    process.exit(1);
+}
+
+const countries = require(countriesPath);
 require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
